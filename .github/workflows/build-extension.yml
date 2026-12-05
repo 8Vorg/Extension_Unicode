@@ -1,0 +1,49 @@
+name: Build Unicode Live Keyboard Extension
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Install, Typecheck, Test & Zip Extension
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npm run zip
+      - name: Upload Chrome Extension Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: extension-unicode-chrome
+          path: .output/extension-unicode-*-chrome.zip
+          include-hidden-files: true
+
+  publish-cws:
+    needs: build-extension
+    if: ${{ vars.CWS_AUTO_PUBLISH == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: extension-unicode-chrome
+          path: dist
+      - name: Upload & Submit to Chrome Web Store
+        uses: mnao305/chrome-extension-upload@v7.0.0
+        with:
+          file-path: dist/extension-unicode-*-chrome.zip
+          glob: true
+          extension-id: ${{ secrets.CHROME_EXTENSION_ID }}
+          publisher-id: ${{ secrets.CHROME_PUBLISHER_ID }}
+          client-id: ${{ secrets.CHROME_CLIENT_ID }}
+          client-secret: ${{ secrets.CHROME_CLIENT_SECRET }}
+          refresh-token: ${{ secrets.CHROME_REFRESH_TOKEN }}
+          publish: true

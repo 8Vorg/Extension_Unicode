@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unicode Live Keyboard</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <div class="title">Unicode Live Keyboard</div>
+        <div class="subtitle">23 Symbol &amp; International Fonts</div>
+      </div>
+      <span class="shortcut" title="Global toggle shortcut">Alt+Shift+U</span>
+    </header>
+
+    <section class="master-toggle">
+      <span class="master-label">Active Interception</span>
+      <input type="checkbox" id="enabled" class="switch" />
+    </section>
+
+    <section class="group">
+      <label for="preset">Quick Presets</label>
+      <select id="preset">
+        <option value="">-- Choose a Preset --</option>
+      </select>
+    </section>
+
+    <section class="group">
+      <label for="charset">Font / Symbol Set</label>
+      <select id="charset"></select>
+    </section>
+
+    <section class="row-2">
+      <div class="group">
+        <label for="letterSpacing">Letter Spacing</label>
+        <select id="letterSpacing">
+          <option value="standard">Space (" ")</option>
+          <option value="zwsp">Anti-Flag ZWSP</option>
+          <option value="hair">Hair Space</option>
+          <option value="dot">Middle Dot (·)</option>
+          <option value="none">None ("")</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <label for="spaceMode">Word Spacebar</label>
+        <select id="spaceMode">
+          <option value="double">Double ("  ")</option>
+          <option value="single">Single (" ")</option>
+          <option value="em">Em-Space (1 char)</option>
+          <option value="black_box">Black Box (⬛)</option>
+          <option value="blue_box">Blue Box (🟦)</option>
+          <option value="white_pip">White Pip (▫️)</option>
+          <option value="clap">Clap (👏)</option>
+          <option value="custom">Custom...</option>
+        </select>
+      </div>
+    </section>
+
+    <div id="customSpaceWrap" class="group hidden">
+      <label for="customSpace">Custom Word Spacer</label>
+      <input type="text" id="customSpace" placeholder="e.g. ⚡ " />
+    </div>
+
+    <section class="row-3">
+      <div class="group">
+        <label for="numberStyle">Numbers</label>
+        <select id="numberStyle">
+          <option value="keycap">Keycap (1️⃣)</option>
+          <option value="math_bold">Bold (𝟭)</option>
+          <option value="double_struck">Double (𝟙)</option>
+          <option value="fullwidth">Wide (１)</option>
+          <option value="circled">Circled (①)</option>
+          <option value="plain">Plain (1)</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <label for="combiningModifier">Overlay</label>
+        <select id="combiningModifier">
+          <option value="none">None</option>
+          <option value="underline">Underline</option>
+          <option value="double_underline">2x Underline</option>
+          <option value="strikethrough">Strike</option>
+          <option value="slash">Slash</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <label for="hudLimit">HUD Limit</label>
+        <select id="hudLimit">
+          <option value="200">200 (YT)</option>
+          <option value="280">280 (X)</option>
+          <option value="500">500 (Twitch)</option>
+          <option value="2000">2000 (Discord)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="toggles">
+      <label class="check-row"><input type="checkbox" id="convertPunctuation" /> !? Emojis</label>
+      <label class="check-row"><input type="checkbox" id="convertPaste" /> Convert Paste</label>
+      <label class="check-row"><input type="checkbox" id="smartBackspace" /> Smart Backspace</label>
+      <label class="check-row"><input type="checkbox" id="showHudCounter" /> Live HUD</label>
+      <label class="check-row"><input type="checkbox" id="reverseUpsideDown" /> Reverse Flip</label>
+    </section>
+
+    <section class="group">
+      <label for="pausedHosts">Paused Domains (comma-separated)</label>
+      <input type="text" id="pausedHosts" placeholder="e.g. docs.google.com, github.com" />
+    </section>
+
+    <section class="group sandbox-group">
+      <div class="sandbox-header">
+        <label for="sandboxInput">Live Test &amp; Copy Sandbox</label>
+        <button id="copyBtn" type="button" class="btn-copy">Copy Output</button>
+      </div>
+      <textarea id="sandboxInput" rows="2" placeholder="Type normal text here..."></textarea>
+      <textarea id="sandboxOutput" rows="2" readonly placeholder="Transformed output appears here..."></textarea>
+      <div id="sandboxCount" class="counter">0 / 200 chars (UTF-16: 0)</div>
+    </section>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
