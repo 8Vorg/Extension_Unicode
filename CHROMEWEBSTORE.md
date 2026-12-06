@@ -1,6 +1,8 @@
 # Chrome Web Store Listing — Unicode Live Keyboard — Symbol & International Fonts
 
-> Last Updated: 2026-12-05
+> Last Updated: 2026-12-06
+> Extension Item ID: `kjoflhgadnahfnpbfcikljnghingeabf`
+> Publisher ID: `7f7f4e09-52ce-40f2-87c6-c719032eebd7`
 
 ## Store Listing
 
