@@ -88,5 +88,5 @@ https://www.8-v.org/privacy
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.0.1 | 2026-12-06 | Replaced static `<all_urls>` content script with on-demand `activeTab` + `scripting` injection (`Alt+Shift+U` or popup click) to eliminate broad host permissions. | Draft |
+| 1.0.1 | 2026-12-06 | Replaced static `<all_urls>` content script with on-demand `activeTab` + `scripting` injection (`Alt+Shift+U` or popup click) to eliminate broad host permissions. | In Review |
 | 1.0.0 | 2026-12-05 | Initial release with 23 Unicode/symbol font sets, anti-flag spacing, smart backspace, Shadow DOM HUD, and popup sandbox. | Draft |
