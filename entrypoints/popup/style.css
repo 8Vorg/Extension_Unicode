@@ -65,6 +65,27 @@ body {
   font-size: 13px;
 }
 
+.master-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-activate {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-activate:hover {
+  background: rgba(16, 185, 129, 0.14);
+}
+
 .switch {
   transform: scale(1.2);
   cursor: pointer;

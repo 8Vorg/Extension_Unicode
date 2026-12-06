@@ -34,6 +34,20 @@ const SELECT_FIELDS = [
 
 let currentConfig: ExtensionConfig = { ...DEFAULT_CONFIG };
 
+async function activateOnCurrentTab(): Promise<boolean> {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (!tab?.id) return false;
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id, allFrames: true },
+      files: ["keyboard.js"],
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function populateSelects(): void {
   const presetEl = document.getElementById("preset") as HTMLSelectElement;
   for (const p of PRESETS) {
@@ -102,6 +116,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   populateSelects();
   currentConfig = await loadConfig();
   applyConfigToUi(currentConfig);
+  if (currentConfig.enabled) {
+    void activateOnCurrentTab();
+  }
 
   for (const id of CHECKBOX_FIELDS) {
     const el = document.getElementById(id) as HTMLInputElement | null;
@@ -109,9 +126,22 @@ document.addEventListener("DOMContentLoaded", async () => {
       const patch = { [id]: el.checked } as Partial<ExtensionConfig>;
       currentConfig = { ...currentConfig, ...patch };
       void saveConfig(patch);
+      if (id === "enabled" && el.checked) {
+        void activateOnCurrentTab();
+      }
       updateSandbox();
     });
   }
+
+  const activateBtn = document.getElementById("activateBtn") as HTMLButtonElement | null;
+  activateBtn?.addEventListener("click", async () => {
+    const ok = await activateOnCurrentTab();
+    const prev = activateBtn.textContent;
+    activateBtn.textContent = ok ? "Active!" : "Restricted";
+    setTimeout(() => {
+      activateBtn.textContent = prev;
+    }, 1400);
+  });
 
   for (const id of SELECT_FIELDS) {
     const el = document.getElementById(id) as HTMLSelectElement | null;

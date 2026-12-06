@@ -55,7 +55,8 @@ English (United States)
 | Permission | Type | Justification |
 |------------|------|---------------|
 | `storage` | permissions | Stores the user's selected font set, spacing mode, presets, HUD limit, and paused domain list locally in the browser. |
-| `<all_urls>` (content script) | host_permissions | Allows the user to type in their chosen Unicode symbol font inside editable text fields and chat boxes on any website they visit when toggled on. |
+| `activeTab` | permissions | Grants temporary access to the currently active tab only when the user opens the toolbar popup or presses Alt+Shift+U. |
+| `scripting` | permissions | Injects the local keyboard transformation script into the active tab (and its embedded frames) on user activation, avoiding broad host permissions. |
 
 ## Privacy & Data Use
 
@@ -87,4 +88,5 @@ https://www.8-v.org/privacy
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.0.1 | 2026-12-06 | Replaced static `<all_urls>` content script with on-demand `activeTab` + `scripting` injection (`Alt+Shift+U` or popup click) to eliminate broad host permissions. | Draft |
 | 1.0.0 | 2026-12-05 | Initial release with 23 Unicode/symbol font sets, anti-flag spacing, smart backspace, Shadow DOM HUD, and popup sandbox. | Draft |

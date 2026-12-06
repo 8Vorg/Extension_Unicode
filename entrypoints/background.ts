@@ -15,6 +15,19 @@ async function syncBadge(enabled?: boolean): Promise<void> {
   }
 }
 
+async function injectIntoActiveTab(): Promise<void> {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (!tab?.id) return;
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id, allFrames: true },
+      files: ["keyboard.js"],
+    });
+  } catch (err) {
+    console.debug("[UnicodeKB:BG] injectIntoActiveTab skipped:", err);
+  }
+}
+
 export default defineBackground(() => {
   chrome.runtime.onInstalled.addListener(async () => {
     const existing = await chrome.storage.local.get(null);
@@ -36,6 +49,10 @@ export default defineBackground(() => {
   chrome.commands.onCommand.addListener(async (command) => {
     if (command !== "toggle-keyboard") return;
     const { enabled = DEFAULT_CONFIG.enabled } = await chrome.storage.local.get("enabled");
-    await chrome.storage.local.set({ enabled: !enabled });
+    const nextEnabled = !enabled;
+    await chrome.storage.local.set({ enabled: nextEnabled });
+    if (nextEnabled) {
+      await injectIntoActiveTab();
+    }
   });
 });

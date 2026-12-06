@@ -11,7 +11,7 @@ Unicode Live Keyboard ("the Extension") is designed to operate entirely locally 
 
 ## Permissions
 - `storage`: Used solely to persist your keyboard preferences and paused domain list locally.
-- Content scripts (`<all_urls>`): Used solely to transform keystrokes and pasted text inside editable fields when you have the Extension enabled.
+- `activeTab` & `scripting`: Used solely to inject the local keyboard transformation script into your currently active tab (and its embedded frames) when you open the popup or press `Alt+Shift+U`. No broad `<all_urls>` host permissions are requested.
 
 ## Contact
 - Support & Issues: https://github.com/8Vorg/Extension_Unicode/issues

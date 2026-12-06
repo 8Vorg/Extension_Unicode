@@ -12,7 +12,7 @@ This document summarizes the architectural review of the initial prototype and t
 | Sensitive Inputs | Risk of transforming `password` or `email` if type changed dynamically | Explicit allowlist (`text`, `search`, `url`, `tel`) + `readOnly`/`disabled` checks |
 | Smart Backspace Drift | History stack persisted across mouse clicks, arrow keys, and focus loss | Stack automatically clears on `mousedown`, `focusout`, and navigation keys |
 | HUD Style Leakage | Floating HUD injected directly into `document.documentElement` | Isolated inside an `open` Shadow DOM host |
-| Unused Permission | Declared `activeTab` without using any tab API | Removed `activeTab`; minimal `["storage"]` permission only |
+| Unused / Broad Permissions | Declared `activeTab` without using it, and static `<all_urls>` content script triggered CWS Broad Host Permissions delay | Replaced static `<all_urls>` with on-demand `activeTab` + `scripting` injection on `Alt+Shift+U` or popup click (`v1.0.1`) |
 | MV3 Service Worker | Badge state not restored on browser startup (`onStartup`) | Added `chrome.runtime.onStartup` + `async`/`await` everywhere |
 
 ## 2. Feature & UX Enhancements

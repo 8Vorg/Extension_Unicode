@@ -13,7 +13,7 @@ Real-time Manifest V3 Chrome Extension that transforms keystrokes and pasted tex
 - **Number Styles**: Keycap emojis (`0️⃣`–`9️⃣`), Math Bold, Double-Struck, Fullwidth, Circled, or Plain.
 - **Smart Backspace**: Deletes an entire transformed glyph + spacer in a single `Backspace` press; resets automatically on cursor movement or click.
 - **Isolated Shadow DOM Live HUD Counter**: Tracks codepoints and UTF-16 length against configurable platform limits (`200` YouTube, `280` X, `500` Twitch, `2000` Discord).
-- **Quick Presets, Live Test & Copy Sandbox, and Per-Site Pause**: Instant toggle via `Alt+Shift+U`, plus domain-level pause list.
+- **Quick Presets, Live Test & Copy Sandbox, and Per-Site Pause**: Instant toggle and tab activation via `Alt+Shift+U` or the popup (`activeTab` + `scripting`, zero broad `<all_urls>` host permissions), plus a domain-level pause list.
 
 ## Local Development
 
