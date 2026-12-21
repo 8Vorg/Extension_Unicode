@@ -26,6 +26,7 @@ jobs:
           name: extension-unicode-chrome
           path: .output/extension-unicode-*-chrome.zip
           include-hidden-files: true
+          retention-days: 1
 
   publish-cws:
     needs: build-extension
